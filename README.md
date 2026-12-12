@@ -2,6 +2,8 @@
 
 language support for `.glitch` files — the gigglebitch DSL, the layered
 image-glitching language behind https://glitch.casuconsulto.click/.
+the editor now knows the language it's hosting, instead of staring at
+your layers like they owe it money.
 
 ## what it does
 
@@ -17,11 +19,13 @@ image-glitching language behind https://glitch.casuconsulto.click/.
   the gigglebitch API's `POST /dsl/validate` endpoint as you type, and
   errors show up as squiggles with the API's own `dsl:line:col` messages.
   set `gigglebitch.validateOnType` to `false` to turn it off, or point
-  `gigglebitch.apiUrl` at another API host.
+  `gigglebitch.apiUrl` at another API host. the squiggle is the API
+  clearing its throat; it only speaks when spoken to, per keystroke.
 
 ## install
 
-from a `.vsix` (no marketplace release yet):
+from a `.vsix` (no marketplace release yet — the extension travels by
+hand, like a mixtape):
 
 ```sh
 code --install-extension gigglebitch-0.1.0.vsix
@@ -39,7 +43,8 @@ vsce package
 ## the language, briefly
 
 one line = one layer, max 20 layers. the `layer` keyword is optional — a
-line starting with an effect name is a layer.
+line starting with an effect name is a layer. brevity is not a feature
+here, it's the whole personality.
 
 ```
 layer channel_shift amount 0.03 blend screen 0.8
@@ -63,7 +68,8 @@ softblur 12
 
 values carry their meaning: `35%` is a percent, `1/2` is a fraction,
 `10px` is pixels, `a..b` is a range that rolls deterministically from the
-seed (default 343). `#` starts a comment to end of line.
+seed (default 343). `#` starts a comment to end of line. no units
+guessed, no numbers wearing a trench coat pretending to be other numbers.
 
 full cheat sheet: https://glitch.casuconsulto.click/ — and the spec lives at
 `specs/gigglebitch-dsl-v2.md` in the gigglebitch-api repo.
@@ -71,8 +77,8 @@ full cheat sheet: https://glitch.casuconsulto.click/ — and the spec lives at
 ## regenerating the grammar
 
 the effect / blend / parameter / enum lists in the grammar are derived from
-the API registry, not hand-typed. re-run the generator after the registry
-changes:
+the API registry, not hand-typed. hand-typed lists are where drift goes
+to breed. re-run the generator after the registry changes:
 
 ```sh
 python3 scripts/generate-grammar.py
@@ -81,7 +87,7 @@ python3 scripts/generate-grammar.py
 it reads `../gigglebitch-api/primitives.json` (override with
 `--primitives <path>`) and rewrites `syntaxes/glitch.tmLanguage.json`.
 check the diff before committing — a registry change should show up as
-exactly the names that changed.
+exactly the names that changed, nothing else moving in the night.
 
 ## known limits
 
@@ -91,9 +97,11 @@ exactly the names that changed.
   a known effect. the parser is the authority, not the colours.
 - the DSL has no strings — the grammar doesn't invent any.
 - `block` is highlighted as invalid: it was removed from the DSL, use `sub`.
+  the red paint is a memorial and a warning in one coat.
 - validation needs network access to the API (default
   https://api.casuconsulto.click). with no network the diagnostics just stay
-  empty — no error is shown for the failed check itself.
+  empty — no error is shown for the failed check itself. silence, in this
+  one case, means the phone line is down, not that everything is fine.
 
 ## license
 
