@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
 """Generate syntaxes/glitch.tmLanguage.json from the gigglebitch registry.
 
-The effect / blend / parameter / enum lists are derived from
-gigglebitch-api/primitives.json (registry v2) — they are NOT hand-typed
-here, so the grammar cannot drift from the parser. Re-run after the
+The effect / blend / parameter / enum lists are derived from the
+canonical registry, gigglebitch-core/gigglebitch/primitives.json
+(registry v2) — they are NOT hand-typed here. Re-run after the
 registry changes and check the diff before committing:
 
-    python3 scripts/generate-grammar.py [--primitives PATH]
+    python3 scripts/generate-grammar.py [--primitives PATH] [--check]
 
-Default primitives path is ../gigglebitch-api/primitives.json relative to
-this repo root. The generator only rewrites the derived alternations; the
-grammar structure (repository rules, scopes) lives in this file.
+Default primitives path is
+../gigglebitch-core/gigglebitch/primitives.json relative to this
+repo root (the old default, ../gigglebitch-api/primitives.json, is
+an untracked legacy copy since the core/api split — do not point
+back at it). --check writes nothing and exits 1 if the committed
+grammar differs from a fresh generation, so drift is a failing
+check instead of a memory. The generator only rewrites the derived
+alternations; the grammar structure (repository rules, scopes)
+lives in this file. Slice 1 of bacchus-nauer replaces this
+generator with generated grammar from the language declaration.
 """
 
 import argparse
@@ -218,13 +225,30 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--primitives",
-        default=str(REPO.parent / "gigglebitch-api" / "primitives.json"),
+        default=str(
+            REPO.parent / "gigglebitch-core" / "gigglebitch" / "primitives.json"
+        ),
+    )
+    ap.add_argument(
+        "--check",
+        action="store_true",
+        help="write nothing; exit 1 if the committed grammar differs "
+        "from a fresh generation from the registry",
     )
     args = ap.parse_args()
     primitives = json.loads(Path(args.primitives).read_text())
     grammar = build(primitives)
+    rendered = json.dumps(grammar, indent=2) + "\n"
+    if args.check:
+        current = OUT.read_text() if OUT.exists() else ""
+        if current != rendered:
+            print(f"grammar drift: {OUT} differs from the registry — "
+                  "re-run scripts/generate-grammar.py and commit the diff")
+            return 1
+        print(f"grammar in sync with {args.primitives}")
+        return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(grammar, indent=2) + "\n")
+    OUT.write_text(rendered)
     # Sanity: every derived alternation must compile as a regex, and the
     # file must parse back.
     json.loads(OUT.read_text())
