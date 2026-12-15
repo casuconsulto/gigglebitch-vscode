@@ -72,22 +72,27 @@ seed (default 343). `#` starts a comment to end of line. no units
 guessed, no numbers wearing a trench coat pretending to be other numbers.
 
 full cheat sheet: https://glitch.casuconsulto.click/ — and the spec lives at
-`specs/gigglebitch-dsl-v2.md` in the gigglebitch-api repo.
+`specs/gigglebitch-dsl-v2.md` in the gigglebitch-core repo.
 
 ## regenerating the grammar
 
 the effect / blend / parameter / enum lists in the grammar are derived from
-the API registry, not hand-typed. hand-typed lists are where drift goes
-to breed. re-run the generator after the registry changes:
+the canonical registry in gigglebitch-core, not hand-typed. hand-typed
+lists are where drift goes to breed. re-run the generator after the
+registry changes:
 
 ```sh
 python3 scripts/generate-grammar.py
+python3 scripts/generate-grammar.py --check   # drift check, writes nothing
 ```
 
-it reads `../gigglebitch-api/primitives.json` (override with
-`--primitives <path>`) and rewrites `syntaxes/glitch.tmLanguage.json`.
-check the diff before committing — a registry change should show up as
-exactly the names that changed, nothing else moving in the night.
+it reads `../gigglebitch-core/gigglebitch/primitives.json` (override
+with `--primitives <path>`) and rewrites
+`syntaxes/glitch.tmLanguage.json`. check the diff before committing —
+a registry change should show up as exactly the names that changed,
+nothing else moving in the night. (bacchus-nauer slice 1 replaces
+this generator with grammar generated from the language
+declaration; until then `--check` is the guard.)
 
 ## known limits
 
