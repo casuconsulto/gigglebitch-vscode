@@ -48,7 +48,11 @@
       }
     ]
   },
-  "description": "Language support for .glitch files — the gigglebitch DSL for layered image glitching. Syntax highlighting, snippets, editor configuration, and live validation against the gigglebitch API.",
+  "description": "Language support for .glitch files \u2014 the gigglebitch DSL for layered image glitching. Syntax highlighting, snippets, editor configuration, and live validation against the gigglebitch API.",
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.1.0"
+  },
   "displayName": "gigglebitch",
   "engines": {
     "vscode": "^1.85.0"
@@ -69,13 +73,9 @@
     "type": "git",
     "url": "https://github.com/ozmos343/gigglebitch-vscode"
   },
-  "version": "0.1.1",
-  "devDependencies": {
-    "vscode-oniguruma": "^2.0.1",
-    "vscode-textmate": "^9.1.0"
-  },
   "scripts": {
-    "test": "node scripts/test-grammar.mjs",
-    "generate": "python3 scripts/generate-grammar.py"
-  }
+    "generate": "node scripts/generate.mjs",
+    "test": "node scripts/test-grammar.mjs && node scripts/generate.mjs --check"
+  },
+  "version": "0.1.2"
 }

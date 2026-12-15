@@ -4,7 +4,7 @@
   "prose": ["README.md"],
   "surfaces": [
     {"kind": "vscode-extension", "entry": "extension.js", "manifest": "package.json", "grammar": "syntaxes/glitch.tmLanguage.json", "snippets": "snippets/glitch.json", "language_configuration": "language-configuration.json"},
-    {"kind": "cli", "path": "scripts/generate-grammar.py", "note": "regenerates the grammar from the gigglebitch registry (primitives.json)"},
+    {"kind": "cli", "path": "scripts/generate.mjs", "note": "regenerates grammar+snippets from the gigglebitch declaration via bacchus-nauer; --check is the drift check"},
     {"kind": "test", "path": "scripts/test-grammar.mjs"}
   ],
   "doc_conventions": {
