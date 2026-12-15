@@ -90,9 +90,24 @@ it reads `../gigglebitch-core/gigglebitch/primitives.json` (override
 with `--primitives <path>`) and rewrites
 `syntaxes/glitch.tmLanguage.json`. check the diff before committing —
 a registry change should show up as exactly the names that changed,
-nothing else moving in the night. (bacchus-nauer slice 1 replaces
-this generator with grammar generated from the language
-declaration; until then `--check` is the guard.)
+nothing else moving in the night.
+
+bacchus-nauer evaluation (2026-12-15, declaration hash
+`3702125133efd823`): the generated grammar/snippets were compared
+against this extension's and **not landed** — they are poorer.
+prim and slot lists match exactly (29/51), but the generated
+grammar uses scope `source.gigglebitch` (this extension is
+`source.glitch` throughout), covers only blends/palettes/detectors
+as enum constants (40 names; the 28 slot enum values — gaussian,
+sobel, ramp, horizontal, true/false, … — are missing), and has no
+definition/reference captures, no invalid-`block`, no boolean, no
+`..` range operator, no `?` placeholder, no `!`, no punctuation;
+it also invents a quoted-string pattern for a dsl with no strings
+and drops the `preset` keyword (it does add `mode`/`parens`,
+which this grammar lacks). generated snippets are static example
+lines with no tabstops, against the five tabstop snippets here.
+when the bacchus generator grows those, this generator retires;
+until then `--check` is the guard.
 
 ## known limits
 
